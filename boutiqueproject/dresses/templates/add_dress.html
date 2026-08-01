@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Dress - Boutique Dress Inventory System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --blush: #f7d9e3;
+        --lavender: #e3d9f4;
+        --mint: #d3f0e6;
+        --butter: #fbeecb;
+        --plum: #6b5876;
+        --ink: #4a3f52;
+        --thread: #c9a8bd;
+        --cream: #fffaf5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: 'Quicksand', sans-serif;
+        color: var(--ink);
+        background: linear-gradient(160deg, var(--lavender) 0%, var(--blush) 45%, var(--butter) 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+        padding: 40px 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    body::before, body::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.5;
+        z-index: 0;
+    }
+    body::before {
+        width: 280px; height: 280px;
+        background: var(--mint);
+        top: -60px; left: -80px;
+    }
+    body::after {
+        width: 320px; height: 320px;
+        background: var(--butter);
+        bottom: -100px; right: -100px;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+        background: rgba(255, 250, 245, 0.85);
+        backdrop-filter: blur(6px);
+        border-radius: 28px;
+        padding: 44px 40px 30px;
+        box-shadow: 0 20px 50px rgba(150, 120, 150, 0.18);
+        border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .stitch-divider {
+        height: 0;
+        border-top: 2px dashed var(--thread);
+        margin: 26px 0;
+        position: relative;
+    }
+    .stitch-divider::before {
+        content: "✂";
+        position: absolute;
+        left: -6px;
+        top: -12px;
+        font-size: 15px;
+        color: var(--thread);
+        background: var(--cream);
+        padding: 0 4px;
+    }
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.4rem;
+        color: var(--plum);
+        margin: 0 0 4px;
+        text-align: center;
+    }
+    .form-sub {
+        text-align: center;
+        font-size: 13px;
+        color: #8a7a90;
+        margin-bottom: 20px;
+    }
+
+    form { max-width: 420px; margin: 0 auto; }
+
+    .field { margin-bottom: 16px; position: relative; }
+
+    label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--plum);
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        padding: 11px 14px;
+        border: 2px solid #ecdce6;
+        border-radius: 14px;
+        font-size: 14px;
+        font-family: 'Quicksand', sans-serif;
+        background: var(--cream);
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    input[type="text"]:focus {
+        border-color: var(--thread);
+        background: #fff;
+    }
+    input.invalid {
+        border-color: #e39aa8;
+        background: #fdf0f2;
+    }
+
+    .error-msg {
+        color: #c0708a;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+        font-weight: 500;
+    }
+
+    .form-buttons {
+        text-align: center;
+        margin-top: 24px;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 26px;
+        text-decoration: none;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 14px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        font-family: 'Quicksand', sans-serif;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn.primary {
+        background: var(--plum);
+        color: var(--cream);
+        box-shadow: 0 8px 20px rgba(107, 88, 118, 0.35);
+    }
+    .btn.primary:hover { box-shadow: 0 12px 24px rgba(107, 88, 118, 0.45); }
+
+    .btn.secondary {
+        background: var(--cream);
+        color: var(--plum);
+        border: 2px solid var(--thread);
+    }
+    .btn.secondary:hover { background: var(--blush); }
+
+    footer {
+        text-align: center;
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 2px dashed var(--thread);
+        font-size: 12px;
+        color: #9a8aa0;
+        letter-spacing: 0.5px;
+    }
+    footer .stitch-heart { color: var(--thread); margin: 0 4px; }
+
+    @media (max-width: 480px) {
+        .container { padding: 30px 22px 24px; }
+        .form-buttons { flex-direction: column; align-items: stretch; }
+        .btn { justify-content: center; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Add a New Dress</h2>
+    <p class="form-sub">Every field below is required before it can be saved.</p>
+
+    <form id="addDressForm" method="POST" action="{% url 'add_dress' %}" novalidate>
+        {% csrf_token %}
+        <div class="field">
+            <label for="dress_name">Dress Name</label>
+            <input type="text" id="dress_name" name="dress_name" placeholder="e.g. Rosewood Wrap Dress">
+            <span class="error-msg" id="dress_name_error">Please enter a dress name.</span>
+        </div>
+
+        <div class="field">
+            <label for="size">Size</label>
+            <input type="text" id="size" name="size" placeholder="e.g. M">
+            <span class="error-msg" id="size_error">Please enter a size.</span>
+        </div>
+
+        <div class="field">
+            <label for="colour">Colour</label>
+            <input type="text" id="colour" name="colour" placeholder="e.g. Dusty Rose">
+            <span class="error-msg" id="colour_error">Please enter a colour.</span>
+        </div>
+
+        <div class="field">
+            <label for="price">Price</label>
+            <input type="text" id="price" name="price" placeholder="e.g. 1499">
+            <span class="error-msg" id="price_error">Please enter a price.</span>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="btn primary">Save Dress</button>
+            <a href="{% url 'dress_list' %}" class="btn secondary">Cancel</a>
+        </div>
+    </form>
+
+    <footer>
+         LILAC <span class="stitch-heart">&#10084;</span> 2026
+    </footer>
+
+</div>
+
+<script>
+document.getElementById('addDressForm').addEventListener('submit', function (e) {
+    var fields = ['dress_name', 'size', 'colour', 'price'];
+    var isValid = true;
+
+    fields.forEach(function (fieldId) {
+        var input = document.getElementById(fieldId);
+        var errorSpan = document.getElementById(fieldId + '_error');
+
+        if (input.value.trim() === '') {
+            errorSpan.style.display = 'block';
+            input.classList.add('invalid');
+            isValid = false;
+        } else {
+            errorSpan.style.display = 'none';
+            input.classList.remove('invalid');
+        }
+    });
+
+    if (!isValid) {
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
